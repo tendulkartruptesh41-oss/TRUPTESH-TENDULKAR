@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "author": "Smart Room-Light System",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno","id":"uno","top": 0,"left": 0,"attrs": {} },
+    { "type": "wokwi-photoresistor-sensor","id":"ldr1","top":-150,"left": -160,"attrs": {} },
+    { "type": "wokwi-pir-motion-sensor","id":"pir1","top": -160,"left": 20,"attrs": {} },
+    { "type": "wokwi-slide-switch","id":"sw1","top": -110,"left": 160,"attrs": {} },
+    { "type": "wokwi-buzzer","id":"bz1","top": -130,"left": 240,"attrs": { "volume": "0.1" } },
+    { "type": "wokwi-led","id":"ledRoom","top": -130,"left": 330,"attrs": { "color": "yellow", "label": "Room light" } },
+    { "type": "wokwi-led","id":"ledAlert","top": -130,"left": 390,"attrs": { "color": "red", "label": "Alert" } },
+    { "type": "wokwi-resistor","id":"rRoom","top": -60,"left": 320,"rotate": 90,"attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id":"rAlert","top": -60,"left": 380,"rotate": 90,"attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "ldr1:VCC", "uno:5V", "red", [ "h0" ] ],
+    [ "ldr1:GND", "uno:GND.2", "black", [ "h0" ] ],
+    [ "ldr1:AO", "uno:A0", "green", [ "h0" ] ],
+
+    [ "pir1:VCC", "uno:5V", "red", [ "h0" ] ],
+    [ "pir1:GND", "uno:GND.2", "black", [ "h0" ] ],
+    [ "pir1:OUT", "uno:2", "blue", [ "h0" ] ],
+
+    [ "sw1:2", "uno:4", "purple", [ "h0" ] ],
+    [ "sw1:3", "uno:GND.1", "black", [ "h0" ] ],
+
+    [ "bz1:2", "uno:8", "orange", [ "h0" ] ],
+    [ "bz1:1", "uno:GND.1", "black", [ "h0" ] ],
+
+    [ "uno:9", "rRoom:1", "gold", [ "h0" ] ],
+    [ "rRoom:2", "ledRoom:A", "gold", [ "h0" ] ],
+    [ "ledRoom:C", "uno:GND.1", "black", [ "h0" ] ],
+
+    [ "uno:6", "rAlert:1", "red", [ "h0" ] ],
+    [ "rAlert:2", "ledAlert:A", "red", [ "h0" ] ],
+    [ "ledAlert:C", "uno:GND.1", "black", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
