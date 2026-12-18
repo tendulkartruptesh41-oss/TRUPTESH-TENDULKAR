@@ -1,0 +1,218 @@
+{
+  "version": 1,
+  "author": "Autonomous Obstacle-Avoider Rover",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 250,
+      "left": 380,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "front",
+      "top": 40,
+      "left": 90,
+      "attrs": {
+        "distance": "100"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "left",
+      "top": 350,
+      "left": 50,
+      "attrs": {
+        "distance": "100"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "right",
+      "top": 40,
+      "left": 760,
+      "attrs": {
+        "distance": "100"
+      }
+    },
+    {
+      "type": "wokwi-l298n",
+      "id": "driver",
+      "top": 300,
+      "left": 820,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-fan",
+      "id": "motorL",
+      "top": 590,
+      "left": 820,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-fan",
+      "id": "motorR",
+      "top": 590,
+      "left": 1010,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [
+      "uno:5V",
+      "front:VCC",
+      "red",
+      []
+    ],
+    [
+      "uno:GND.1",
+      "front:GND",
+      "black",
+      []
+    ],
+    [
+      "uno:2",
+      "front:TRIG",
+      "green",
+      []
+    ],
+    [
+      "uno:4",
+      "front:ECHO",
+      "green",
+      []
+    ],
+    [
+      "uno:5V",
+      "left:VCC",
+      "red",
+      []
+    ],
+    [
+      "uno:GND.1",
+      "left:GND",
+      "black",
+      []
+    ],
+    [
+      "uno:A1",
+      "left:TRIG",
+      "green",
+      []
+    ],
+    [
+      "uno:A2",
+      "left:ECHO",
+      "green",
+      []
+    ],
+    [
+      "uno:5V",
+      "right:VCC",
+      "red",
+      []
+    ],
+    [
+      "uno:GND.1",
+      "right:GND",
+      "black",
+      []
+    ],
+    [
+      "uno:A3",
+      "right:TRIG",
+      "green",
+      []
+    ],
+    [
+      "uno:A4",
+      "right:ECHO",
+      "green",
+      []
+    ],
+    [
+      "uno:9",
+      "driver:ENA",
+      "green",
+      []
+    ],
+    [
+      "uno:8",
+      "driver:IN1",
+      "green",
+      []
+    ],
+    [
+      "uno:10",
+      "driver:IN2",
+      "green",
+      []
+    ],
+    [
+      "uno:11",
+      "driver:IN3",
+      "green",
+      []
+    ],
+    [
+      "uno:12",
+      "driver:IN4",
+      "green",
+      []
+    ],
+    [
+      "uno:3",
+      "driver:ENB",
+      "green",
+      []
+    ],
+    [
+      "uno:5V",
+      "driver:5V",
+      "red",
+      []
+    ],
+    [
+      "uno:GND.1",
+      "driver:GND",
+      "black",
+      []
+    ],
+    [
+      "uno:5V",
+      "driver:12V",
+      "red",
+      []
+    ],
+    [
+      "driver:OUT1",
+      "motorL:VCC",
+      "blue",
+      []
+    ],
+    [
+      "driver:OUT2",
+      "motorL:GND",
+      "black",
+      []
+    ],
+    [
+      "driver:OUT3",
+      "motorR:VCC",
+      "blue",
+      []
+    ],
+    [
+      "driver:OUT4",
+      "motorR:GND",
+      "black",
+      []
+    ]
+  ],
+  "serialMonitor": {
+    "display": "always",
+    "newline": "lf"
+  }
+}
